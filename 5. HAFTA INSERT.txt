@@ -1,0 +1,51 @@
+create database bakkal;
+go
+use bakkal;
+go
+create table urunler(
+urun_id int primary key,
+urun_adi nchar,
+urun_miktari int,
+urun_cesitleri varchar(100),
+)
+create table musteri(
+musteri_id int primary key,
+musteri_ad varchar(20),
+musteri_soyad varchar(40),
+)
+create table kategoriler(
+kategori_id int primary key,
+kategori_sayisi nchar,
+)
+create table tedarikciler(
+tedarikci_id int primary key,
+tedarikci_sayisi nchar,
+tedarikci_ad varchar(40),
+tedarikci_adres int,
+tedarik_edilen_urunler varchar(100),
+)
+create table satislar(
+satis_id int primary key,
+satis_tarihi date,
+satis_miktari int,
+)
+insert into musteri(musteri_id,musteri_ad) values(3,'ali');
+insert into musteri(musteri_id,musteri_ad) values(4,'veli');
+insert into musteri(musteri_id,musteri_ad) values(5,'ayse');
+insert into musteri(musteri_id,musteri_ad) values(6,'orhan');
+insert into musteri(musteri_id,musteri_ad) values(7,'mehmet');
+alter table urunler
+alter column urun_adi varchar(20);
+insert into urunler(urun_id,urun_cesitleri) values(3,'meyveler');
+insert into urunler(urun_id,urun_cesitleri) values(4,'sebzeler');
+insert into urunler(urun_id,urun_cesitleri) values(5,'atistirmaliklar');
+insert into urunler(urun_id,urun_cesitleri) values(6,'temizlik urunleri');
+alter table kategoriler
+alter column kategori_sayisi varchar(30);
+insert into kategoriler(kategori_id,kategori_sayisi) values(3,'100');
+insert into tedarikciler(tedarikci_id,tedarikci_ad) values(3,'osman');
+insert into tedarikciler(tedarikci_id,tedarikci_ad) values(4,'burak');
+update musteri
+set musteri_ad = 'muhammed ali'
+where musteri_id=3;
+
